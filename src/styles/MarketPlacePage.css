@@ -1,0 +1,136 @@
+/* --- CONFIGURATION GLOBALE --- */
+.marketplace-container {
+  min-height: 100vh;
+  background-color: #0d1117;
+  color: #c9d1d9;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 40px 5%; /* On garde le padding global pour le header */
+}
+
+/* --- HEADER (Reste en haut, pleine largeur) --- */
+.marketplace-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.marketplace-header h1 {
+  color: #ffffff;
+  font-size: 2.5rem;
+  margin: 0;
+}
+
+.subtitle {
+  color: #8b949e;
+  margin-top: 5px;
+}
+
+.add-button {
+  background-color: #238636;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.2s;
+}
+
+.separator {
+  border: 0;
+  border-top: 1px solid #30363d;
+  margin: 30px 0;
+}
+
+/* --- STRUCTURE SOUS LE HR --- */
+
+.marketplace-content {
+  display: flex;
+  gap: 40px; /* Espace entre sidebar et annonces */
+  align-items: flex-start;
+}
+
+/* Sidebar qui commence SOUS le HR */
+.sidebar-categories {
+  width: 260px;
+  flex-shrink: 0;
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 20px 0; /* Padding vertical uniquement */
+  
+  /* C'est ici que la magie opère */
+  position: sticky;
+  top: 20px; /* Elle se bloque à 20px du haut quand on scrolle */
+  max-height: calc(100vh - 40px); /* Pour éviter qu'elle soit plus grande que l'écran */
+  overflow-y: auto;
+}
+
+.sidebar-categories h3 {
+  color: #ffffff;
+  font-size: 1.1rem;
+  padding: 0 25px 15px 25px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #30363d;
+}
+
+.sidebar-categories ul {
+  list-style: none;
+  padding: 0;
+}
+
+.category-item {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: #8b949e;
+  padding: 15px 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.category-item:hover {
+  background-color: #21262d;
+  color: #ffffff;
+}
+
+.category-item.active {
+  background-color: #1f6feb;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* --- GRILLE D'ANNONCES --- */
+.annonces-main {
+  flex: 1;
+}
+
+.annonces-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* États vides/chargement */
+.loading, .no-annonce {
+  text-align: center;
+  padding: 100px 0;
+  color: #8b949e;
+}
+
+/* --- MOBILE --- */
+@media (max-width: 992px) {
+  .marketplace-content {
+    flex-direction: column;
+  }
+  .sidebar-categories {
+    width: 100%;
+    position: static;
+  }
+}
