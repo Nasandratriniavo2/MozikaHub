@@ -6,9 +6,11 @@ function SigninPage() {
     const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setError("");
 
         const reponse = await fetch("/api/auth/signin.php", {
             method: 'POST',
@@ -17,19 +19,26 @@ function SigninPage() {
             credentials: 'include'  // Important pour envoyer/recevoir le cookie de session
         });
         const data = await reponse.json();
+        if (reponse.ok) {
+            if (data.role === 2)
+                navigate("/user");
+            else if (data.role === 1)
+                navigate("/admin");
+        }
+        else 
+            setError(data.error);
         console.log(data);
 
-        if (data.role === 2)
-            navigate("/user");
-        else if (data.role === 1)
-            navigate("/admin");
+        
     };
 
     return (
+        
         <div className="signin-container">
             <form className="signin-form" onSubmit={handleSubmit}>
                 <h2>Connexion</h2>
-                
+                {error && <div className="error-message" style={{color: 'red', marginBottom: '10px'}}>{error}</div>}
+            
                 <div className="form-group">
                     <label htmlFor="email">Email</label>
                     <input 
@@ -51,7 +60,7 @@ function SigninPage() {
                         required
                     />
                 </div>
-
+                
                 <button type="submit" className="submit-btn">
                     Se connecter
                 </button>

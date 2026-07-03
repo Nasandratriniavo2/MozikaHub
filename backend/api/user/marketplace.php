@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$stmt = $pdo->query('SELECT * FROM Annonce');
+$stmt = $pdo->query('SELECT * FROM Annonce WHERE statut_annonce = "disponible"');
 $annonces = $stmt->fetchAll();
 
 if (empty($annonces)) {

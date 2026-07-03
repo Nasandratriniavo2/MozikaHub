@@ -1,6 +1,12 @@
 <?php
 
 // Démarrer la session
+require_once __DIR__ . '/db.php'; // Requis pour avoir $pdo
+require_once __DIR__ . '/session_handler.php'; // Charge la classe MySqlSessionHandler
+
+$handler = new MySqlSessionHandler($pdo);
+session_set_save_handler($handler, true);
+
 session_start();
 
 // Headers CORS

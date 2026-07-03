@@ -4,9 +4,10 @@ import { useNavigate } from 'react-router-dom';
 
 interface Props {
     children: ReactNode;
+    requiereAdmin?: boolean;
 }
 
-function ProtectedRoute({ children }: Props) {
+function ProtectedRoute({ children, requiereAdmin = false}: Props) {
     const navigate = useNavigate();
     const [isAuthorized, setIsAuthorized] = useState(false);
 
@@ -18,7 +19,11 @@ function ProtectedRoute({ children }: Props) {
                 });
 
                 if (response.ok) {
-                    setIsAuthorized(true);
+                    const data = await response.json();
+                    if (requiereAdmin && data.role != 1)
+                        navigate("/user");
+                    else
+                        setIsAuthorized(true);
                 } else {
                     navigate("/SignIn");
                 }

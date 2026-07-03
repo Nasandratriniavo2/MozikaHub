@@ -1,0 +1,112 @@
+/* Container Principal */
+.panier-page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  min-height: calc(100vh - 64px);
+  background-color: #0f1115; /* Même fond sombre que addAnnonce */
+  font-family: inherit;
+  color: #c9d1d9; /* Texte clair */
+}
+
+.panier-page-container h1 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.separator {
+  border: 0;
+  height: 1px;
+  background: #30363d; /* Même couleur de bordure */
+  margin-bottom: 30px;
+}
+
+/* Messages d'état */
+.loading, .empty-cart {
+  text-align: center;
+  font-size: 14px;
+  color: #8b949e;
+  padding: 40px;
+  background: #1a1d23;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+}
+
+/* Layout Double Colonnes */
+.panier-layout {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 30px;
+  align-items: start;
+}
+
+/* Grille de gauche contenant les AnnonceCard */
+.panier-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Bloc Résumé à droite */
+.panier-summary {
+  background: #1a1d23; /* Même fond que le formulaire */
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.panier-summary h3 {
+  margin-top: 0;
+  font-size: 16px;
+  color: #ffffff;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #30363d;
+  padding-bottom: 10px;
+}
+
+.summary-details p {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0;
+  font-size: 14px;
+  color: #8b949e;
+}
+
+.total-amount {
+  font-weight: 600;
+  color: #58a6ff; /* Bleu de focus élégant pour faire ressortir le prix */
+  font-size: 16px;
+}
+
+/* Bouton Confirmer l'achat (Vert comme ton bouton Soumettre) */
+.checkout-button {
+  width: 100%;
+  padding: 12px;
+  background-color: #238636; /* Vert GitHub exact */
+  color: #ffffff;
+  border: 1px solid rgba(240, 246, 252, 0.1);
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color 0.2s;
+}
+
+.checkout-button:hover {
+  background-color: #2ea043;
+}
+
+.checkout-button:active {
+  transform: translateY(1px);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .panier-layout {
+    grid-template-columns: 1fr;
+  }
+}

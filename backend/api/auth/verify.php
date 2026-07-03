@@ -2,6 +2,7 @@
 // GET /api/auth/verify.php
 
 require_once __DIR__ . '/../../config/cors.php';
+require_once __DIR__ . '/../../config/session_handler.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     http_response_code(405);

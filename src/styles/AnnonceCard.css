@@ -104,3 +104,32 @@
   color: #ffffff;
   border-color: #8b949e;
 }
+
+.card-action-btn {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid rgba(240, 246, 252, 0.1);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 15px;
+  color: #ffffff;
+  transition: background-color 0.2s;
+}
+
+/* Mode Marketplace : Bleu d'action */
+.btn-primary {
+  background-color: #1f6feb;
+}
+.btn-primary:hover {
+  background-color: #388bfd;
+}
+
+/* Mode Panier : Rouge discret */
+.btn-danger {
+  background-color: #da3633;
+}
+.btn-danger:hover {
+  background-color: #f85149;
+}
