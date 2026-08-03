@@ -1,94 +1,275 @@
+/* ==========================================================================
+HEADER — Navigation moderne avec effets sweep-fill et micro-interactions.
+Inspiré du style HomePage : dynamique, pas monotone.
+========================================================================== */
+
 .main-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 40px;
-  height: 64px;
-  background-color: #161b22;
-  border-bottom: 1px solid #30363d;
-  color: #f0f6fc;
+  padding: 0 clamp(24px, 5vw, 48px);
+  height: 68px;
+  background-color: var(--mzk-void);
+  border-bottom: 1px solid var(--mzk-hairline);
+  color: var(--mzk-cream);
+  font-family: var(--mzk-font-body);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+  background-color: rgba(0, 0, 0, 0.95);
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 48px;
 }
 
+/* Logo — typographie display italic, effet de brillance au hover */
 .logo {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #ffffff;
+  font-family: var(--mzk-font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--mzk-cream);
   text-decoration: none;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.015em;
+  position: relative;
+  transition: all 0.3s ease;
 }
 
+.logo::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--mzk-accent), var(--mzk-accent-bright));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--mzk-ease);
+}
+
+.logo:hover {
+  color: var(--mzk-accent-bright);
+}
+
+.logo:hover::after {
+  transform: scaleX(1);
+}
+
+/* Navigation — liens avec effet sweep-fill comme le btn-register du HomePage */
 .nav-links {
   display: flex;
-  gap: 20px;
+  gap: 6px;
 }
 
-.nav-links a {
-  color: #8b949e;
+.nav-link {
+  position: relative;
+  overflow: hidden;
+  color: var(--mzk-grey);
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-  transition: color 0.2s;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: var(--mzk-radius);
+  border: 1px solid transparent;
+  z-index: 0;
+  transition: color 0.3s ease;
 }
 
-.nav-links a:hover {
-  color: #58a6ff;
+.nav-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--mzk-raised);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--mzk-ease);
+  z-index: -1;
+}
+
+.nav-link:hover {
+  color: var(--mzk-cream);
+  border-color: var(--mzk-hairline-strong);
+}
+
+.nav-link:hover::before {
+  transform: scaleX(1);
+}
+
+.nav-link.active {
+  color: var(--mzk-cream);
+  background-color: var(--mzk-surface);
+  border-color: var(--mzk-hairline-strong);
 }
 
 .header-right {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
-.search-bar input {
-  background-color: #0d1117;
-  border: 1px solid #30363d;
-  border-radius: 6px;
-  padding: 6px 12px;
-  color: #c9d1d9;
-  font-size: 14px;
-  width: 200px;
-}
-
-.search-bar input:focus {
-  outline: none;
-  border-color: #58a6ff;
-  width: 240px;
-  transition: width 0.3s ease;
-}
-
-.icon-link {
+/* Icon button — messages, avec badge de notification */
+.icon-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  color: var(--mzk-grey);
   text-decoration: none;
-  font-size: 1.2rem;
-  color: #8b949e;
+  border-radius: var(--mzk-radius);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.icon-button:hover {
+  color: var(--mzk-accent-bright);
+  background-color: var(--mzk-raised);
+  border-color: var(--mzk-hairline-strong);
+}
+
+/* User menu — avatar circulaire avec initiales + email */
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  background-color: var(--mzk-raised);
+  border: 1px solid var(--mzk-hairline);
+  border-radius: var(--mzk-radius);
+  transition: all 0.2s ease;
+}
+
+.user-menu:hover {
+  border-color: var(--mzk-hairline-strong);
+  background-color: var(--mzk-surface);
 }
 
 .avatar-circle {
-  width: 32px;
-  height: 32px;
-  background-color: #30363d;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, var(--mzk-accent), var(--mzk-accent-bright));
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #444c56;
-  transition: transform 0.2s;
+  border: 1px solid var(--mzk-accent-dim);
+  color: var(--mzk-void);
+  font-family: var(--mzk-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
-.avatar-circle:hover {
-  transform: scale(1.05);
-  border-color: #58a6ff;
+.user-email {
+  font-family: var(--mzk-font-mono);
+  font-size: 0.75rem;
+  color: var(--mzk-grey);
+  letter-spacing: 0.02em;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.profile-container {
-  text-decoration: none;
-  color: #c9d1d9;
-  font-size: 12px;
+/* Logout button — style ghost, hover rouge subtil avec effet de bordure */
+.logout-button {
+  position: relative;
+  overflow: hidden;
+  background-color: transparent;
+  border: 1px solid var(--mzk-hairline-strong);
+  color: var(--mzk-grey-dim);
+  font-family: var(--mzk-font-body);
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: var(--mzk-radius);
+  cursor: pointer;
+  z-index: 0;
+  transition: color 0.3s ease;
+}
+
+.logout-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(248, 113, 113, 0.1);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--mzk-ease);
+  z-index: -1;
+}
+
+.logout-button:hover {
+  border-color: #7f1d1d;
+  color: #f87171;
+}
+
+.logout-button:hover::before {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+RESPONSIVE — Adaptation mobile
+========================================================================== */
+
+@media (max-width: 900px) {
+  .main-header {
+    padding: 0 20px;
+    height: 60px;
+  }
+  
+  .header-left {
+    gap: 24px;
+  }
+  
+  .logo {
+    font-size: 1.2rem;
+  }
+  
+  .nav-links {
+    gap: 4px;
+  }
+  
+  .nav-link {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+  
+  .user-menu {
+    gap: 8px;
+    padding: 6px 10px;
+  }
+  
+  .user-email {
+    max-width: 100px;
+    font-size: 0.7rem;
+  }
+  
+  .logout-button {
+    padding: 7px 12px;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-links {
+    display: none;
+  }
+  
+  .user-email {
+    display: none;
+  }
+  
+  .logout-button {
+    display: none;
+  }
 }

@@ -3,113 +3,155 @@
   margin: 0 auto;
   padding: 40px 20px;
   min-height: calc(100vh - 64px);
-  background-color: #0f1115;
-  font-family: inherit;
-  color: #c9d1d9;
+  background-color: var(--mzk-void);
+  font-family: var(--mzk-font-body);
+  color: var(--mzk-grey);
 }
 
 .admin-dashboard-container h1 {
-  font-size: 22px;
+  font-family: var(--mzk-font-display);
+  font-size: 1.7rem;
   font-weight: 600;
-  color: #ffffff;
-  margin-bottom: 10px;
+  color: var(--mzk-cream);
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
 }
 
-/* Tableau Dark Style */
 .table-responsive {
   width: 100%;
   overflow-x: auto;
-  background: #1a1d23;
-  border: 1px solid #30363d;
-  border-radius: 8px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  background: var(--mzk-raised);
+  border: 1px solid var(--mzk-hairline);
+  border-radius: var(--mzk-radius);
 }
 
 .admin-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .admin-table th {
-  background-color: #161b22;
-  color: #8b949e;
-  padding: 16px;
+  background-color: transparent;
+  color: var(--mzk-grey);
+  font-family: var(--mzk-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 15px 16px;
   font-weight: 600;
-  border-bottom: 1px solid #30363d;
+  border-bottom: 1px solid var(--mzk-hairline-strong);
 }
 
 .admin-table td {
-  padding: 16px;
-  border-bottom: 1px solid #30363d;
-  color: #c9d1d9;
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--mzk-hairline);
+  color: var(--mzk-cream);
+  transition: background-color 0.15s ease;
 }
 
-/* Badges de Statut */
+.admin-table tr:hover td {
+  background-color: var(--mzk-surface);
+}
+
 .status-badge {
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--mzk-radius);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--mzk-hairline-strong);
+  background-color: transparent;
 }
 
 .status-badge.en-attente {
-  background-color: rgba(187, 128, 9, 0.15);
-  color: #d29922;
-  border: 1px solid rgba(187, 128, 9, 0.4);
+  color: var(--mzk-grey);
 }
 
 .status-badge.livre {
-  background-color: rgba(35, 134, 54, 0.15);
-  color: #3fb950;
-  border: 1px solid rgba(35, 134, 54, 0.4);
+  color: var(--mzk-accent-bright);
+  border-color: var(--mzk-accent);
 }
 
 .status-badge.annule {
-  background-color: rgba(218, 54, 51, 0.15);
-  color: #f85149;
-  border: 1px solid rgba(218, 54, 51, 0.4);
+  color: #f87171;
+  border-color: #7f1d1d;
 }
 
-/* Boutons d'action */
 .actions-buttons-group {
   display: flex;
   gap: 10px;
 }
 
 .btn-admin {
-  padding: 6px 12px;
-  border: 1px solid rgba(240, 246, 252, 0.1);
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  padding: 6px 13px;
+  border: 1px solid;
+  border-radius: var(--mzk-radius);
+  background-color: transparent;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
-  color: #ffffff;
-  transition: background-color 0.2s;
+  z-index: 0;
+  transition: color 0.3s ease;
+}
+
+.btn-admin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--mzk-ease);
+  z-index: -1;
 }
 
 .btn-success {
-  background-color: #238636;
+  color: var(--mzk-accent-bright);
+  border-color: var(--mzk-accent);
 }
+
+.btn-success::before {
+  background-color: var(--mzk-accent);
+}
+
 .btn-success:hover {
-  background-color: #2ea043;
+  color: var(--mzk-void);
+}
+
+.btn-success:hover::before {
+  transform: scaleX(1);
 }
 
 .btn-danger {
-  background-color: #da3633;
+  color: #f87171;
+  border-color: #7f1d1d;
 }
+
+.btn-danger::before {
+  background-color: #7f1d1d;
+}
+
 .btn-danger:hover {
-  background-color: #f85149;
+  color: var(--mzk-cream);
+}
+
+.btn-danger:hover::before {
+  transform: scaleX(1);
 }
 
 .action-done {
-  color: #8b949e;
+  font-family: var(--mzk-font-mono);
+  color: var(--mzk-grey);
   font-style: italic;
+  font-size: 11.5px;
 }
 
 .empty-table {
   text-align: center;
-  color: #8b949e;
+  color: var(--mzk-grey);
   padding: 30px !important;
+  font-family: var(--mzk-font-mono);
 }

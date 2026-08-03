@@ -1,0 +1,34 @@
+/* variables.css */
+:root {
+  /* --- Couleurs de fond (nuances de noir pour la profondeur) --- */
+  --mzk-void: #000000;
+  --mzk-base: #09090b;
+  --mzk-raised: #121215;
+  --mzk-surface: #1a1a1f;
+  
+  /* --- Typographie (hiérarchie des couleurs) --- */
+  --mzk-cream: #ffffff;
+  --mzk-grey: #a1a1aa;
+  --mzk-grey-dim: #71717a;
+  --mzk-grey-faint: #52525b;
+  
+  /* --- Bordures (ultra-fines) --- */
+  --mzk-hairline: #1e1e24;
+  --mzk-hairline-strong: #27272a;
+  
+  /* --- Accent (Ambre doux, pas flashy) --- */
+  --mzk-accent: #d4a574;
+  --mzk-accent-bright: #e8b88a;
+  --mzk-accent-dim: #b8935f;
+  
+  /* --- Rayons & Animations --- */
+  --mzk-radius: 6px;
+  --mzk-radius-lg: 8px;
+  --mzk-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --mzk-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  
+  /* --- Polices Système Ultra-nettes --- */
+  --mzk-font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+  --mzk-font-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --mzk-font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+}

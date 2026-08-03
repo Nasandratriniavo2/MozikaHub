@@ -1,136 +1,193 @@
-/* --- CONFIGURATION GLOBALE --- */
 .marketplace-container {
   min-height: 100vh;
-  background-color: #0d1117;
-  color: #c9d1d9;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  padding: 40px 5%; /* On garde le padding global pour le header */
+  background-color: var(--mzk-void);
+  color: var(--mzk-grey);
+  font-family: var(--mzk-font-body);
+  padding: 0;
 }
 
-/* --- HEADER (Reste en haut, pleine largeur) --- */
+/* ==========================================================================
+HEADER — titre et bouton publier alignés
+========================================================================== */
 .marketplace-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  padding: 48px clamp(32px, 5vw, 72px);
 }
 
-.marketplace-header h1 {
-  color: #ffffff;
-  font-size: 2.5rem;
-  margin: 0;
+.header-content h1 {
+  font-family: var(--mzk-font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  font-weight: 600;
+  color: var(--mzk-cream);
+  letter-spacing: -0.02em;
+  margin: 0 0 4px 0;
 }
 
 .subtitle {
-  color: #8b949e;
-  margin-top: 5px;
+  color: var(--mzk-grey);
+  font-size: 0.9375rem;
+  margin: 0;
 }
 
-.add-button {
-  background-color: #238636;
-  color: #ffffff;
+/* Bouton publier — style sweep-fill ambré */
+.publish-btn {
+  position: relative;
+  overflow: hidden;
+  background-color: transparent;
+  color: var(--mzk-accent-bright);
+  border: 1px solid var(--mzk-accent);
   text-decoration: none;
-  padding: 12px 24px;
-  border-radius: 8px;
+  padding: 10px 20px;
+  border-radius: var(--mzk-radius);
   font-weight: 600;
+  font-size: 0.8125rem;
   display: flex;
   align-items: center;
-  gap: 10px;
-  transition: background 0.2s;
+  gap: 8px;
+  z-index: 0;
+  transition: color 0.3s ease;
 }
 
-.separator {
-  border: 0;
-  border-top: 1px solid #30363d;
-  margin: 30px 0;
+.publish-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--mzk-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--mzk-ease);
+  z-index: -1;
 }
 
-/* --- STRUCTURE SOUS LE HR --- */
+.publish-btn:hover {
+  color: var(--mzk-void);
+}
 
-.marketplace-content {
+.publish-btn:hover::before {
+  transform: scaleX(1);
+}
+
+.btn-icon {
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* ==========================================================================
+FILTRES CATÉGORIES — fond discret, actif en ambré
+========================================================================== */
+.categories-filter {
   display: flex;
-  gap: 40px; /* Espace entre sidebar et annonces */
-  align-items: flex-start;
+  gap: 8px;
+  padding: 0 clamp(32px, 5vw, 72px) 40px;
+  overflow-x: auto;
 }
 
-/* Sidebar qui commence SOUS le HR */
-.sidebar-categories {
-  width: 260px;
-  flex-shrink: 0;
-  background-color: #161b22;
-  border: 1px solid #30363d;
-  border-radius: 12px;
-  padding: 20px 0; /* Padding vertical uniquement */
-  
-  /* C'est ici que la magie opère */
-  position: sticky;
-  top: 20px; /* Elle se bloque à 20px du haut quand on scrolle */
-  max-height: calc(100vh - 40px); /* Pour éviter qu'elle soit plus grande que l'écran */
-  overflow-y: auto;
-}
-
-.sidebar-categories h3 {
-  color: #ffffff;
-  font-size: 1.1rem;
-  padding: 0 25px 15px 25px;
-  margin-bottom: 10px;
-  text-transform: uppercase;
-  border-bottom: 1px solid #30363d;
-}
-
-.sidebar-categories ul {
-  list-style: none;
-  padding: 0;
-}
-
-.category-item {
-  width: 100%;
-  text-align: left;
-  background: none;
+.category-badge {
+  padding: 8px 18px;
+  background-color: var(--mzk-raised);
   border: none;
-  color: #8b949e;
-  padding: 15px 25px;
+  border-radius: var(--mzk-radius);
+  color: var(--mzk-grey);
+  font-family: var(--mzk-font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
   cursor: pointer;
-  font-size: 1rem;
-  transition: all 0.2s;
+  white-space: nowrap;
+  transition: all 0.2s ease;
 }
 
-.category-item:hover {
-  background-color: #21262d;
-  color: #ffffff;
+.category-badge:hover {
+  background-color: var(--mzk-surface);
+  color: var(--mzk-cream);
 }
 
-.category-item.active {
-  background-color: #1f6feb;
-  color: #ffffff;
+.category-badge.active {
+  background-color: var(--mzk-accent);
+  color: var(--mzk-void);
   font-weight: 600;
 }
 
-/* --- GRILLE D'ANNONCES --- */
+/* ==========================================================================
+GRILLE D'ANNONCES
+========================================================================== */
 .annonces-main {
-  flex: 1;
+  padding: 0 clamp(32px, 5vw, 72px) 64px;
 }
 
 .annonces-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 30px;
+  gap: 24px;
 }
 
-/* États vides/chargement */
-.loading, .no-annonce {
+/* Loading state */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  gap: 16px;
+  color: var(--mzk-grey);
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--mzk-hairline);
+  border-top-color: var(--mzk-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Empty state */
+.empty-state {
   text-align: center;
-  padding: 100px 0;
-  color: #8b949e;
+  padding: 80px 20px;
+  color: var(--mzk-grey);
+  grid-column: 1 / -1;
 }
 
-/* --- MOBILE --- */
-@media (max-width: 992px) {
-  .marketplace-content {
+.empty-state p {
+  font-size: 1rem;
+  color: var(--mzk-cream);
+  margin: 0;
+}
+
+/* ==========================================================================
+RESPONSIVE
+========================================================================== */
+@media (max-width: 768px) {
+  .marketplace-header {
     flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 32px 24px;
   }
-  .sidebar-categories {
-    width: 100%;
-    position: static;
+
+  .categories-filter {
+    padding: 0 24px 32px;
+  }
+
+  .annonces-main {
+    padding: 0 24px 48px;
+  }
+
+  .annonces-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .annonces-grid {
+    grid-template-columns: 1fr;
   }
 }

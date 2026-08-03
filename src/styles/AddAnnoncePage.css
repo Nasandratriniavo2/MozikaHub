@@ -1,113 +1,354 @@
-.add-annonce-container {
-  min-height: calc(100vh - 64px); 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #0f1115;
-  padding: 40px 20px;
+body {
+    margin: 0;
+    background-color: var(--mzk-void);
 }
 
+/* --- Layout principal : deux colonnes pleine hauteur --- */
+.split-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--mzk-void);
+    font-family: var(--mzk-font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   COLONNE GAUCHE — Branding + conseils de publication
+   ========================================================================== */
+.split-branding {
+    flex: 1.1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 56px 64px;
+    background-color: var(--mzk-void);
+    border-right: 1px solid var(--mzk-hairline);
+    position: relative;
+}
+
+.branding-content {
+    max-width: 520px;
+}
+
+.brand-logo {
+    font-family: var(--mzk-font-display);
+    font-style: italic;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--mzk-cream);
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+}
+
+.brand-tagline {
+    font-family: var(--mzk-font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--mzk-grey);
+    margin: 0 0 48px 0;
+    letter-spacing: -0.01em;
+}
+
+.brand-divider {
+    width: 48px;
+    height: 1px;
+    background-color: var(--mzk-accent-dim);
+    margin-bottom: 32px;
+}
+
+/* Liste de conseils numérotés */
+.publish-tips {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.publish-tips li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.tip-number {
+    font-family: var(--mzk-font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--mzk-accent-bright);
+    letter-spacing: 0.05em;
+    min-width: 24px;
+}
+
+.tip-text {
+    font-size: 0.9375rem;
+    color: var(--mzk-grey);
+    line-height: 1.5;
+}
+
+.branding-footer {
+    font-family: var(--mzk-font-mono);
+    font-size: 0.6875rem;
+    color: var(--mzk-grey-faint);
+    letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   COLONNE DROITE — Formulaire
+   ========================================================================== */
+.split-form {
+    flex: 0.9;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 56px 48px;
+    background-color: var(--mzk-base);
+    overflow-y: auto;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 440px;
+}
+
+.form-header {
+    margin-bottom: 40px;
+}
+
+.form-header h2 {
+    font-family: var(--mzk-font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--mzk-cream);
+    letter-spacing: -0.01em;
+    margin: 0 0 10px 0;
+}
+
+.form-subtitle {
+    font-size: 0.9375rem;
+    color: var(--mzk-grey);
+    margin: 0;
+    line-height: 1.55;
+}
+
+/* --- Formulaire sans fond de carte --- */
 .add-annonce-form {
-  background: #1a1d23;
-  padding: 32px;
-  width: 100%;
-  max-width: 500px;
-  border: 1px solid #30363d;
-  border-radius: 8px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    background: transparent;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+    border: none;
+    border-radius: 0;
 }
 
-.add-annonce-form h2 {
-  margin: 0 0 24px 0;
-  font-size: 22px;
-  font-weight: 600;
-  color: #ffffff;
-  text-align: center;
-}
-
+/* --- Groupes de champs --- */
 .form-group {
-  margin-bottom: 20px;
+    position: relative;
+    margin-bottom: 28px;
 }
 
 .form-group label {
-  display: block;
-  font-size: 14px;
-  margin-bottom: 8px;
-  color: #8b949e;
+    display: block;
+    font-family: var(--mzk-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--mzk-grey-dim);
+    transition: color 0.25s ease;
 }
 
+.form-group:focus-within label {
+    color: var(--mzk-accent-bright);
+}
+
+/* Inputs, select, textarea — bordure inférieure animée */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 8px 2px 10px 2px;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--mzk-hairline-strong);
+    color: var(--mzk-cream);
+    font-family: var(--mzk-font-body);
+    font-size: 0.9375rem;
+    box-sizing: border-box;
+    outline: none;
+    background-image: linear-gradient(var(--mzk-accent), var(--mzk-accent));
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 0% 2px;
+    transition: background-size 0.45s var(--mzk-ease);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--mzk-grey-faint);
+    font-size: 0.875rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    background-size: 100% 2px;
+}
+
+/* Select personnalisé */
+.form-group select {
+    cursor: pointer;
+    appearance: none;
+    padding-right: 24px;
+    background-image: linear-gradient(var(--mzk-accent), var(--mzk-accent)),
+        linear-gradient(45deg, transparent 50%, var(--mzk-grey) 50%),
+        linear-gradient(135deg, var(--mzk-grey) 50%, transparent 50%);
+    background-repeat: no-repeat;
+    background-position: center bottom, calc(100% - 4px) center, calc(100% - 9px) center;
+    background-size: 0% 2px, 5px 5px, 5px 5px;
+}
+
+.form-group select:focus {
+    background-size: 100% 2px, 5px 5px, 5px 5px;
+}
+
+.form-group select option {
+    background-color: var(--mzk-raised);
+    color: var(--mzk-cream);
+}
+
+/* Textarea */
+.form-group textarea {
+    resize: vertical;
+    min-height: 96px;
+    padding-top: 10px;
+    line-height: 1.55;
+    background-position: center bottom;
+}
+
+/* Input file personnalisé */
 .form-group input[type="file"] {
-  cursor: pointer;
+    cursor: pointer;
+    padding: 10px 2px;
 }
 
 .form-group input[type="file"]::file-selector-button {
-  background-color: #30363d;
-  color: #c9d1d9;
-  border: 1px solid #444c56;
-  border-radius: 4px;
-  padding: 4px 12px;
-  margin-right: 12px;
-  cursor: pointer;
-  transition: background-color 0.2s;
+    background-color: transparent;
+    color: var(--mzk-accent-bright);
+    border: 1px solid var(--mzk-accent);
+    border-radius: var(--mzk-radius);
+    padding: 7px 14px;
+    margin-right: 12px;
+    font-family: var(--mzk-font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
 .form-group input[type="file"]::file-selector-button:hover {
-  background-color: #444c56;
+    background-color: var(--mzk-accent);
+    color: var(--mzk-void);
 }
 
-.form-group input, 
-.form-group select, 
-.form-group textarea {
-  width: 100%;
-  padding: 10px 12px;
-  background-color: #0d1117;
-  border: 1px solid #30363d;
-  border-radius: 6px;
-  color: #c9d1d9;
-  font-size: 14px;
-  box-sizing: border-box;
-  font-family: inherit;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+/* Ligne double (prix + photo) */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
 }
 
-.form-group select {
-  cursor: pointer;
-  appearance: none; 
-  background-repeat: no-repeat;
-  background-position: calc(100% - 12px) center;
-}
-
-.form-group input:focus, 
-.form-group select:focus, 
-.form-group textarea:focus {
-  border-color: #58a6ff;
-  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
-}
-
-.form-group textarea {
-  resize: vertical; 
-  min-height: 100px;
-}
-
+/* --- Bouton de soumission --- */
 .submit-btn {
-  width: 100%;
-  padding: 12px;
-  background-color: #238636; 
-  color: #ffffff;
-  border: 1px solid rgba(240, 246, 252, 0.1);
-  border-radius: 6px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 10px;
-  transition: background-color 0.2s;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding: 14px 20px;
+    background-color: transparent;
+    color: var(--mzk-accent-bright);
+    border: 1px solid var(--mzk-accent);
+    border-radius: var(--mzk-radius);
+    font-family: var(--mzk-font-body);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 8px;
+    z-index: 0;
+    transition: color 0.3s ease;
+}
+
+.submit-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--mzk-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--mzk-ease);
+    z-index: -1;
 }
 
 .submit-btn:hover {
-  background-color: #2ea043;
+    color: var(--mzk-void);
 }
 
-.submit-btn:active {
-  transform: translateY(1px);
+.submit-btn:hover::before {
+    transform: scaleX(1);
+}
+
+/* ==========================================================================
+   RESPONSIVE — une colonne sur mobile
+   ========================================================================== */
+@media (max-width: 900px) {
+    .split-layout {
+        flex-direction: column;
+    }
+
+    .split-branding {
+        flex: none;
+        padding: 40px 32px;
+        border-right: none;
+        border-bottom: 1px solid var(--mzk-hairline);
+    }
+
+    .brand-logo {
+        font-size: 1.75rem;
+        margin-bottom: 32px;
+    }
+
+    .brand-tagline {
+        font-size: 1.25rem;
+        margin-bottom: 32px;
+    }
+
+    .split-form {
+        flex: 1;
+        padding: 40px 32px;
+    }
+}
+
+@media (max-width: 640px) {
+    .split-branding {
+        padding: 32px 24px;
+    }
+
+    .split-form {
+        padding: 32px 24px;
+    }
+
+    .form-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
 }

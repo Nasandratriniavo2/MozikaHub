@@ -1,135 +1,167 @@
-/* Conteneur principal de la carte */
-.annonce-card {
-  background: #1a1d23;
-  border: 1px solid #30363d;
-  border-radius: 12px;
+/* ==========================================================================
+ANNONCE CARD — carte compacte, fond uni, couleurs ambrées.
+Image en haut, contenu en bas, bouton avec sweep-fill ambré.
+========================================================================== */
+
+.anonce-card {
+  background-color: var(--mzk-raised);
+  border-radius: var(--mzk-radius);
   overflow: hidden;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease;
   display: flex;
   flex-direction: column;
+}
+
+.anonce-card:hover {
+  background-color: var(--mzk-surface);
+  transform: translateY(-2px);
+}
+
+/* Zone image — ratio 4:3 */
+.card-image-wrapper {
+  position: relative;
   width: 100%;
-  max-width: 300px;
+  padding-top: 75%;
+  background-color: var(--mzk-base);
+  overflow: hidden;
 }
 
-.annonce-card:hover {
-  transform: translateY(-4px);
-  border-color: #58a6ff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-}
-
-/* Section Image */
-.card-image {
-  width: 100%;
-  height: 180px;
-  background-color: #0d1117;
-}
-
-.card-image img {
+.card-image-wrapper img {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Empêche l'image d'être écrasée */
+  object-fit: cover;
+  transition: transform 0.3s ease;
 }
 
-/* Contenu textuel */
+.anonce-card:hover .card-image-wrapper img {
+  transform: scale(1.03);
+}
+
+/* Badge catégorie — discret */
+.card-category {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: var(--mzk-radius);
+  font-family: var(--mzk-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mzk-grey);
+}
+
+/* Contenu compact */
 .card-content {
   padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  flex: 1;
 }
 
-.category-badge {
-  font-size: 11px;
+.card-title {
+  font-family: var(--mzk-font-display);
+  font-size: 0.9375rem;
   font-weight: 600;
-  color: #58a6ff;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.card-content h4 {
-  margin: 0;
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: 600;
-  /* Coupe le titre s'il est trop long sur une ligne */
-  white-space: nowrap;
+  color: var(--mzk-cream);
+  letter-spacing: -0.01em;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-/* Style de la description avec limite de lignes */
-.description {
-  margin: 0;
-  font-size: 14px;
-  color: #8b949e;
-  line-height: 1.5;
-  /* Limite l'affichage à 2 lignes et ajoute "..." */
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+}
+
+.card-description {
+  font-size: 0.8125rem;
+  color: var(--mzk-grey);
+  line-height: 1.5;
+  margin: 0 0 16px 0;
+  flex: 1;
   overflow: hidden;
-  min-height: 42px; /* Garde une hauteur constante même si texte court */
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
-/* Prix */
-.price {
-  margin: 8px 0;
-  font-size: 20px;
+/* Pied de carte — prix et bouton */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-price {
+  font-family: var(--mzk-font-mono);
+  font-size: 1.125rem;
   font-weight: 700;
-  color: #238636; /* Vert pour le prix */
+  color: var(--mzk-accent-bright);
+  line-height: 1;
 }
 
-.price span {
-  font-size: 14px;
-  font-weight: normal;
-  color: #8b949e;
-  margin-left: 4px;
+.currency {
+  font-size: 0.75rem;
+  color: var(--mzk-grey);
+  margin-left: 2px;
+  font-weight: 500;
 }
 
-/* Bouton */
-.view-btn {
-  width: 100%;
-  padding: 10px;
-  background-color: transparent;
-  border: 1px solid #30363d;
-  color: #c9d1d9;
-  border-radius: 6px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.view-btn:hover {
-  background-color: #30363d;
-  color: #ffffff;
-  border-color: #8b949e;
-}
-
+/* Bouton action — style sweep-fill ambré */
 .card-action-btn {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid rgba(240, 246, 252, 0.1);
-  border-radius: 6px;
-  font-size: 14px;
+  position: relative;
+  overflow: hidden;
+  background-color: transparent;
+  color: var(--mzk-accent-bright);
+  border: 1px solid var(--mzk-accent);
+  padding: 8px 14px;
+  border-radius: var(--mzk-radius);
+  font-family: var(--mzk-font-body);
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
-  margin-top: 15px;
+  z-index: 0;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.card-action-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--mzk-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--mzk-ease);
+  z-index: -1;
+}
+
+.card-action-btn:hover {
+  color: var(--mzk-void);
+}
+
+.card-action-btn:hover::before {
+  transform: scaleX(1);
+}
+
+/* Bouton Retirer (mode panier) — style rouge au hover */
+.card-action-btn.btn-danger {
+  border-color: #7f1d1d;
+  color: #f87171;
+}
+
+.card-action-btn.btn-danger::before {
+  background-color: #7f1d1d;
+}
+
+.card-action-btn.btn-danger:hover {
   color: #ffffff;
-  transition: background-color 0.2s;
-}
-
-/* Mode Marketplace : Bleu d'action */
-.btn-primary {
-  background-color: #1f6feb;
-}
-.btn-primary:hover {
-  background-color: #388bfd;
-}
-
-/* Mode Panier : Rouge discret */
-.btn-danger {
-  background-color: #da3633;
-}
-.btn-danger:hover {
-  background-color: #f85149;
 }

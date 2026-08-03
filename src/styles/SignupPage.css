@@ -1,94 +1,296 @@
 body {
-  background-color: #0f1115;  
+  margin: 0;
+  background-color: var(--mzk-void);
 }
 
-.signin-container {
+/* --- Layout principal : deux colonnes pleine hauteur --- */
+.split-layout {
+  display: flex;
   min-height: 100vh;
+  width: 100%;
+  background-color: var(--mzk-void);
+  font-family: var(--mzk-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   COLONNE GAUCHE — Branding éditoriale
+   Grande typographie, présence forte, espace respirant.
+   ========================================================================== */
+.split-branding {
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 56px 64px;
+  background-color: var(--mzk-void);
+  border-right: 1px solid var(--mzk-hairline);
+  position: relative;
+}
+
+.branding-content {
+  max-width: 520px;
+}
+
+/* Logo imposant, style magazine */
+.brand-logo {
+  font-family: var(--mzk-font-display);
+  font-style: italic;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--mzk-cream);
+  letter-spacing: -0.02em;
+  margin-bottom: 48px;
+}
+
+/* Tagline agrandie, plus de présence */
+.brand-tagline {
+  font-family: var(--mzk-font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--mzk-grey);
+  margin: 0 0 48px 0;
+  letter-spacing: -0.01em;
+}
+
+/* Ligne décorative subtile avant les instruments */
+.brand-divider {
+  width: 48px;
+  height: 1px;
+  background-color: var(--mzk-accent-dim);
+  margin-bottom: 32px;
+}
+
+/* Liste d'instruments en style "tags" minimalistes */
+.brand-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--mzk-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mzk-grey-dim);
+}
+
+.meta-dot {
+  color: var(--mzk-accent-dim);
+  font-size: 0.5rem;
+}
+
+.branding-footer {
+  font-family: var(--mzk-font-mono);
+  font-size: 0.6875rem;
+  color: var(--mzk-grey-faint);
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   COLONNE DROITE — Formulaire
+   Fond légèrement différent, formulaire centré sans carte.
+   ========================================================================== */
+.split-form {
+  flex: 0.9;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #0f1115;
-  color: #e1e1e1;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  padding: 48px 56px;
+  background-color: var(--mzk-base);
 }
 
-.signin-form {
-  background: #1a1d23;
-  padding: 32px; 
+.form-wrapper {
   width: 100%;
   max-width: 380px;
-  border: 1px solid #30363d;
-  border-radius: 6px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.2); 
 }
 
-.signin-form h2 {
-  margin: 0 0 20px 0;
-  font-size: 20px;
+/* En-tête du formulaire */
+.form-header {
+  margin-bottom: 40px;
+}
+
+.form-header h2 {
+  font-family: var(--mzk-font-display);
+  font-style: italic;
+  font-size: 1.75rem;
   font-weight: 600;
-  color: #f0f6fc;
-  border-bottom: 1px solid #21262d; 
-  padding-bottom: 12px;
+  color: var(--mzk-cream);
+  letter-spacing: -0.01em;
+  margin: 0 0 12px 0;
 }
 
+.form-subtitle {
+  font-size: 0.9375rem;
+  color: var(--mzk-grey);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* --- Formulaire sans fond de carte --- */
+.signin-form {
+  background: transparent;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  border: none;
+  border-radius: 0;
+}
+
+/* --- Groupes de champs --- */
 .form-group {
-  margin-bottom: 16px;
+  position: relative;
+  margin-bottom: 28px;
 }
 
 .form-group label {
   display: block;
-  font-size: 13px;
-  margin-bottom: 6px;
-  color: #8b949e;
+  font-family: var(--mzk-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: var(--mzk-grey-dim);
+  transition: color 0.25s ease;
 }
 
+.form-group:focus-within label {
+  color: var(--mzk-accent-bright);
+}
+
+/* Inputs avec animation de bordure inférieure */
 .form-group input {
   width: 100%;
-  padding: 8px 12px;
-  background-color: #0d1117;
-  border: 1px solid #30363d;
-  border-radius: 4px;
-  color: #c9d1d9;
-  font-size: 14px;
+  padding: 8px 2px 10px 2px;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--mzk-hairline-strong);
+  color: var(--mzk-cream);
+  font-family: var(--mzk-font-body);
+  font-size: 0.9375rem;
   box-sizing: border-box;
-  transition: border-color 0.15s ease-in-out;
+  outline: none;
+  background-image: linear-gradient(var(--mzk-accent), var(--mzk-accent));
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 0% 2px;
+  transition: background-size 0.45s var(--mzk-ease);
+}
+
+.form-group input::placeholder {
+  color: var(--mzk-grey-faint);
+  font-size: 0.875rem;
 }
 
 .form-group input:focus {
-  outline: none;
-  border-color: #58a6ff;
-  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
+  background-size: 100% 2px;
 }
 
+/* --- Bouton de soumission --- */
 .submit-btn {
+  position: relative;
+  overflow: hidden;
   width: 100%;
-  padding: 10px 16px;
-  background-color: #238636;
-  color: #ffffff;
-  border: 1px solid rgba(240, 246, 252, 0.1);
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 600;
+  padding: 14px 20px;
+  background-color: transparent;
+  color: var(--mzk-accent-bright);
+  border: 1px solid var(--mzk-accent);
+  border-radius: var(--mzk-radius);
+  font-family: var(--mzk-font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   cursor: pointer;
-  margin-top: 8px;
+  margin-top: 12px;
+  z-index: 0;
+  transition: color 0.3s ease;
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--mzk-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--mzk-ease);
+  z-index: -1;
 }
 
 .submit-btn:hover {
-  background-color: #2ea043;
+  color: var(--mzk-void);
 }
 
+.submit-btn:hover::before {
+  transform: scaleX(1);
+}
+
+/* --- Pied de formulaire --- */
 .auth-footer {
-  margin-top: 16px;
-  font-size: 12px;
-  text-align: center;
-  color: #8b949e;
+  margin-top: 28px;
+  font-size: 0.8125rem;
+  text-align: left;
+  color: var(--mzk-grey-dim);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
 }
 
-.auth-footer a {
-  color: #58a6ff;
+.auth-link {
+  color: var(--mzk-accent-bright);
   text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
 }
 
-.auth-footer a:hover {
+.auth-link:hover {
+  color: var(--mzk-accent);
   text-decoration: underline;
+}
+
+/* ==========================================================================
+   RESPONSIVE — Passage en une seule colonne sur mobile
+   ========================================================================== */
+@media (max-width: 900px) {
+  .split-layout {
+    flex-direction: column;
+  }
+
+  .split-branding {
+    flex: none;
+    padding: 40px 32px;
+    border-right: none;
+    border-bottom: 1px solid var(--mzk-hairline);
+  }
+
+  .brand-logo {
+    font-size: 1.75rem;
+    margin-bottom: 32px;
+  }
+
+  .brand-tagline {
+    font-size: 1.25rem;
+    margin-bottom: 32px;
+  }
+
+  .split-form {
+    flex: 1;
+    padding: 40px 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .split-branding {
+    padding: 32px 24px;
+  }
+
+  .split-form {
+    padding: 32px 24px;
+  }
+
+  .form-header h2 {
+    font-size: 1.5rem;
+  }
 }

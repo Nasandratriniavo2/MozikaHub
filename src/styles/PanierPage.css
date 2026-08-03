@@ -1,110 +1,119 @@
-/* Container Principal */
 .panier-page-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 40px 20px;
   min-height: calc(100vh - 64px);
-  background-color: #0f1115; /* Même fond sombre que addAnnonce */
-  font-family: inherit;
-  color: #c9d1d9; /* Texte clair */
+  background-color: var(--mzk-void);
+  font-family: var(--mzk-font-body);
+  color: var(--mzk-grey);
 }
 
 .panier-page-container h1 {
-  font-size: 22px;
+  font-family: var(--mzk-font-display);
+  font-size: 1.9rem;
   font-weight: 600;
-  color: #ffffff;
-  margin-bottom: 10px;
+  color: var(--mzk-cream);
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
 }
 
-.separator {
-  border: 0;
-  height: 1px;
-  background: #30363d; /* Même couleur de bordure */
-  margin-bottom: 30px;
+.loading,
+.empty-cart {
+  text-align: left;
+  font-family: var(--mzk-font-mono);
+  font-size: 12.5px;
+  color: var(--mzk-grey);
+  padding: 40px 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--mzk-hairline);
+  border-bottom: 1px solid var(--mzk-hairline);
 }
 
-/* Messages d'état */
-.loading, .empty-cart {
-  text-align: center;
-  font-size: 14px;
-  color: #8b949e;
-  padding: 40px;
-  background: #1a1d23;
-  border: 1px solid #30363d;
-  border-radius: 8px;
-}
-
-/* Layout Double Colonnes */
 .panier-layout {
   display: grid;
-  grid-template-columns: 1fr 350px;
-  gap: 30px;
+  grid-template-columns: 1fr 340px;
+  gap: 48px;
   align-items: start;
 }
 
-/* Grille de gauche contenant les AnnonceCard */
 .panier-articles-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 28px 20px;
 }
 
-/* Bloc Résumé à droite */
 .panier-summary {
-  background: #1a1d23; /* Même fond que le formulaire */
-  border: 1px solid #30363d;
-  border-radius: 8px;
-  padding: 24px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  background: var(--mzk-raised);
+  border: 1px solid var(--mzk-hairline);
+  border-radius: var(--mzk-radius);
+  padding: 28px 26px;
 }
 
 .panier-summary h3 {
+  font-family: var(--mzk-font-display);
   margin-top: 0;
-  font-size: 16px;
-  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--mzk-cream);
   margin-bottom: 20px;
-  border-bottom: 1px solid #30363d;
-  padding-bottom: 10px;
+  border-bottom: 1px solid var(--mzk-hairline);
+  padding-bottom: 14px;
 }
 
 .summary-details p {
   display: flex;
   justify-content: space-between;
   margin: 12px 0;
-  font-size: 14px;
-  color: #8b949e;
+  font-size: 13px;
+  color: var(--mzk-grey);
 }
 
 .total-amount {
-  font-weight: 600;
-  color: #58a6ff; /* Bleu de focus élégant pour faire ressortir le prix */
-  font-size: 16px;
+  font-family: var(--mzk-font-mono);
+  font-weight: 700;
+  color: var(--mzk-accent-bright);
+  font-size: 17px;
 }
 
-/* Bouton Confirmer l'achat (Vert comme ton bouton Soumettre) */
 .checkout-button {
+  position: relative;
+  overflow: hidden;
   width: 100%;
-  padding: 12px;
-  background-color: #238636; /* Vert GitHub exact */
-  color: #ffffff;
-  border: 1px solid rgba(240, 246, 252, 0.1);
-  border-radius: 6px;
-  font-size: 15px;
-  font-weight: 600;
+  padding: 14px;
+  background-color: transparent;
+  color: var(--mzk-accent-bright);
+  border: 1px solid var(--mzk-accent);
+  border-radius: var(--mzk-radius);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   cursor: pointer;
-  margin-top: 20px;
-  transition: background-color 0.2s;
+  margin-top: 24px;
+  z-index: 0;
+  transition: color 0.3s ease;
+}
+
+.checkout-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--mzk-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--mzk-ease);
+  z-index: -1;
 }
 
 .checkout-button:hover {
-  background-color: #2ea043;
+  color: var(--mzk-void);
 }
 
-.checkout-button:active {
-  transform: translateY(1px);
+.checkout-button:hover::before {
+  transform: scaleX(1);
 }
 
-/* Responsive */
 @media (max-width: 900px) {
   .panier-layout {
     grid-template-columns: 1fr;
